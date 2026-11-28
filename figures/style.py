@@ -7,6 +7,12 @@ from matplotlib.path import Path
 import matplotlib.patches as mpatches
 import numpy as np
 import os
+from decimal import Decimal, ROUND_HALF_UP
+
+
+def r2(x):
+    """Format to 2 dp rounding half up (avoids float artefacts such as 1.45*2.30 -> '3.33')."""
+    return str(Decimal(repr(x)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",

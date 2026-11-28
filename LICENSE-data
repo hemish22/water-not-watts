@@ -1,0 +1,24 @@
+Data licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Hemish Jain
+
+The data files in this repository are licensed under the Creative Commons Attribution 4.0
+International licence. They are:
+  - master_audit.csv
+  - archive/
+  - coded-source/
+  - data/
+  - verification_2026-10.md and corrections_log.md
+
+You are free to share and adapt them for any purpose, including commercially, provided you give
+appropriate credit (cite the paper, see README.md), link to the licence, and indicate if changes
+were made.
+
+Full licence text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary:           https://creativecommons.org/licenses/by/4.0/
+
+The source code (scripts/ and figures/*.py) is licensed separately under the MIT licence; see
+LICENSE.
+
+The 19 operator disclosures that the audit codes are not redistributed here and are not covered
+by this licence. Short verbatim quotations in coded-source/ are reproduced for verification.

@@ -1,0 +1,163 @@
+{
+ "ops": {
+  "Adani (AdaniConneX)": {
+   "lo": 2.27,
+   "hi": 8.18,
+   "u": 1.131
+  },
+  "Amazon (AWS)": {
+   "lo": 4.31,
+   "hi": 8.18,
+   "u": 0.62
+  },
+  "Bharti Airtel (Nxtra)": {
+   "lo": 4.15,
+   "hi": 6.97,
+   "u": 0.507
+  },
+  "CtrlS": {
+   "lo": 4.12,
+   "hi": 6.94,
+   "u": 0.51
+  },
+  "Google": {
+   "lo": 2.27,
+   "hi": 8.18,
+   "u": 1.131
+  },
+  "Microsoft": {
+   "lo": 2.39,
+   "hi": 8.18,
+   "u": 1.096
+  },
+  "NTT DATA": {
+   "lo": 2.27,
+   "hi": 8.18,
+   "u": 1.131
+  },
+  "Sify": {
+   "lo": 4.43,
+   "hi": 6.87,
+   "u": 0.431
+  },
+  "ST Telemedia GDC": {
+   "lo": 4.15,
+   "hi": 6.97,
+   "u": 0.507
+  }
+ },
+ "mean_u": 0.785,
+ "iv": {
+  "arch": {
+   "iv": 0.129,
+   "share": 16.4,
+   "mandated": false,
+   "label": "Heat-rejection architecture, per facility"
+  },
+  "wue_bnd": {
+   "iv": 0.195,
+   "share": 24.8,
+   "mandated": false,
+   "label": "WUE-site with stated boundary"
+  },
+  "pue": {
+   "iv": 0.103,
+   "share": 13.2,
+   "mandated": false,
+   "label": "PUE (India portfolio or facility)"
+  },
+  "ewif_op": {
+   "iv": 0.272,
+   "share": 34.6,
+   "mandated": false,
+   "label": "Operator-specific grid water intensity"
+  },
+  "ppa": {
+   "iv": 0.075,
+   "share": 9.6,
+   "mandated": true,
+   "label": "Renewable share of supply"
+  },
+  "zone": {
+   "iv": 0.012,
+   "share": 1.5,
+   "mandated": true,
+   "label": "Facility location / climate zone"
+  }
+ },
+ "sensitivity_fe_fp": {
+  "0.2/0.25": {
+   "arch": 0.1818,
+   "wue_bnd": 0.2657,
+   "pue": 0.1174,
+   "ewif_op": 0.2729,
+   "ppa": 0.138,
+   "zone": 0.0242
+  },
+  "0.2/0.5": {
+   "arch": 0.1754,
+   "wue_bnd": 0.2629,
+   "pue": 0.1409,
+   "ewif_op": 0.2689,
+   "ppa": 0.1359,
+   "zone": 0.0159
+  },
+  "0.2/0.75": {
+   "arch": 0.1693,
+   "wue_bnd": 0.2602,
+   "pue": 0.1639,
+   "ewif_op": 0.2649,
+   "ppa": 0.1339,
+   "zone": 0.0078
+  },
+  "0.4/0.25": {
+   "arch": 0.1696,
+   "wue_bnd": 0.2503,
+   "pue": 0.1093,
+   "ewif_op": 0.3509,
+   "ppa": 0.0971,
+   "zone": 0.0227
+  },
+  "0.4/0.5": {
+   "arch": 0.1639,
+   "wue_bnd": 0.2479,
+   "pue": 0.1315,
+   "ewif_op": 0.3461,
+   "ppa": 0.0958,
+   "zone": 0.0149
+  },
+  "0.4/0.75": {
+   "arch": 0.1583,
+   "wue_bnd": 0.2456,
+   "pue": 0.1532,
+   "ewif_op": 0.3412,
+   "ppa": 0.0944,
+   "zone": 0.0073
+  },
+  "0.6/0.25": {
+   "arch": 0.1589,
+   "wue_bnd": 0.2367,
+   "pue": 0.1021,
+   "ewif_op": 0.4201,
+   "ppa": 0.061,
+   "zone": 0.0213
+  },
+  "0.6/0.5": {
+   "arch": 0.1536,
+   "wue_bnd": 0.2346,
+   "pue": 0.123,
+   "ewif_op": 0.4146,
+   "ppa": 0.0602,
+   "zone": 0.014
+  },
+  "0.6/0.75": {
+   "arch": 0.1485,
+   "wue_bnd": 0.2326,
+   "pue": 0.1434,
+   "ewif_op": 0.4092,
+   "ppa": 0.0594,
+   "zone": 0.0069
+  }
+ },
+ "mc_top2_unchanged": 0.99
+}

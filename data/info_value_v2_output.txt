@@ -1,0 +1,60 @@
+BASELINE (per-class union)
+  Sify                       4.43   6.87  U=0.431
+  Bharti Airtel (Nxtra)      4.15   6.97  U=0.507
+  ST Telemedia GDC           4.15   6.97  U=0.507
+  CtrlS                      4.12   6.94  U=0.510
+  Amazon (AWS)               4.31   8.18  U=0.620
+  Microsoft                  2.39   8.18  U=1.096
+  Adani (AdaniConneX)        2.27   8.18  U=1.131
+  Google                     2.27   8.18  U=1.131
+  NTT DATA                   2.27   8.18  U=1.131
+  MEAN U = 0.785
+
+SHAPLEY (6 attrs), sum=0.785, joint=0.785
+  Operator-specific grid water intensity      0.272   34.6%  not required
+  WUE-site with stated boundary               0.195   24.8%  not required
+  Heat-rejection architecture, per facility   0.129   16.4%  not required
+  PUE (India portfolio or facility)           0.103   13.2%  not required
+  Renewable share of supply                   0.075    9.6%  BRSR
+  Facility location / climate zone            0.012    1.5%  BRSR
+  not required by BRSR: 88.9%
+ONE-AT-A-TIME (6 attrs), sum=1.125 vs joint 0.785: ewif_op 28.8%, wue_bnd 26.9%, arch 20.7%, ppa 12.3%, pue 10.2%, zone 1.1%
+EU 2024/1364 set ['wue_bnd', 'pue', 'zone', 'ppa']: joint reduction 0.587 = 74.8% of all six
+SHAPLEY (5 attrs, as submitted): wue_bnd 33.4%, ppa 26.7%, arch 21.0%, pue 17.0%, zone 1.9%
+
+SENSITIVITY (a): f_e x f_p
+  fe=0.2 fp=0.25: top2 same=True  ewif_op 27.3%, wue_bnd 26.6%, arch 18.2%, ppa 13.8%, pue 11.7%, zone 2.4%
+  fe=0.2 fp=0.5: top2 same=True  ewif_op 26.9%, wue_bnd 26.3%, arch 17.5%, pue 14.1%, ppa 13.6%, zone 1.6%
+  fe=0.2 fp=0.75: top2 same=True  ewif_op 26.5%, wue_bnd 26.0%, arch 16.9%, pue 16.4%, ppa 13.4%, zone 0.8%
+  fe=0.4 fp=0.25: top2 same=True  ewif_op 35.1%, wue_bnd 25.0%, arch 17.0%, pue 10.9%, ppa 9.7%, zone 2.3%
+  fe=0.4 fp=0.5: top2 same=True  ewif_op 34.6%, wue_bnd 24.8%, arch 16.4%, pue 13.2%, ppa 9.6%, zone 1.5%
+  fe=0.4 fp=0.75: top2 same=True  ewif_op 34.1%, wue_bnd 24.6%, arch 15.8%, pue 15.3%, ppa 9.4%, zone 0.7%
+  fe=0.6 fp=0.25: top2 same=True  ewif_op 42.0%, wue_bnd 23.7%, arch 15.9%, pue 10.2%, ppa 6.1%, zone 2.1%
+  fe=0.6 fp=0.5: top2 same=True  ewif_op 41.5%, wue_bnd 23.5%, arch 15.4%, pue 12.3%, ppa 6.0%, zone 1.4%
+  fe=0.6 fp=0.75: top2 same=True  ewif_op 40.9%, wue_bnd 23.3%, arch 14.9%, pue 14.3%, ppa 5.9%, zone 0.7%
+SENSITIVITY (b): +-50% width
+  scale 0.5: top2 same=True  ewif_op 40.1%, wue_bnd 22.5%, arch 15.9%, ppa 11.1%, pue 9.5%, zone 0.9%
+  scale 1.5: top2 same=True  ewif_op 30.9%, wue_bnd 27.5%, pue 16.0%, arch 15.1%, ppa 8.5%, zone 1.9%
+SENSITIVITY (c): Table I endpoints x U(0.8,1.2), 2000 draws
+  top2 unchanged in 1979/2000 = 99.0%
+  mean U 5-95%: 0.730-0.890
+  arch     share 5-95%: 14.5%-19.3%
+  wue_bnd  share 5-95%: 19.9%-28.1%
+  pue      share 5-95%: 10.5%-18.3%
+  ewif_op  share 5-95%: 29.8%-38.0%
+  ppa      share 5-95%: 8.1%-10.6%
+  zone     share 5-95%: 0.7%-2.4%
+  not-required share 5-95%: 87.9%-90.3%
+SENSITIVITY (d): hydro-included EWIF band
+  mean U=0.607; top2 same=True  ewif_op 32.3%, wue_bnd 22.0%, pue 18.0%, arch 16.2%, ppa 9.3%, zone 2.1%
+
+CLAIM c_eps: WUE_site <= eps, for eps in [0.15, 0.40)
+  Adani (AdaniConneX)      site set [[0.0, 0.15], [0.4, 1.0], [1.4, 2.6]] -> undecidable;  source min 2.27 -> false for eps < 2.27
+  Amazon (AWS)             site set [[1.8, 2.6]] -> false;  source min 4.31 -> false for eps < 4.31
+  Bharti Airtel (Nxtra)    site set [[0.0, 0.05], [1.4, 2.2]] -> undecidable;  source min 4.15 -> false for eps < 4.15
+  CtrlS                    site set [[0.0, 0.05], [1.4, 2.2]] -> undecidable;  source min 4.12 -> false for eps < 4.12
+  Google                   site set [[0.0, 0.15], [0.4, 1.0], [1.4, 2.6]] -> undecidable;  source min 2.27 -> false for eps < 2.27
+  Microsoft                site set [[0.0, 0.15], [1.8, 2.6]] -> undecidable;  source min 2.39 -> false for eps < 2.39
+  NTT DATA                 site set [[0.0, 0.15], [0.4, 1.0], [1.4, 2.6]] -> undecidable;  source min 2.27 -> false for eps < 2.27
+  Sify                     site set [[0.0, 0.05], [0.4, 1.0], [1.4, 2.2]] -> undecidable;  source min 4.43 -> false for eps < 4.43
+  ST Telemedia GDC         site set [[0.0, 0.05], [1.4, 2.2]] -> undecidable;  source min 4.15 -> false for eps < 4.15
