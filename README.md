@@ -12,7 +12,48 @@ The material has three parts:
 
 This repository holds everything needed to regenerate every number, table and figure in the paper.
 
-> **October 2026: source verification.** Every coded cell was re-checked against its source
+> **November 2026: camera-ready revision (IIGW, COMSNETS 2027).** The estimator and the attribute
+> ranking were rebuilt in response to the reviews. The new model is `scripts/info_value_v2.py`;
+> `scripts/info_value.py` is kept unchanged so the submitted numbers stay reproducible.
+>
+> What changed in the method:
+> - **Per-class intervals.** Each heat-rejection class keeps its own (WUE_site, PUE) pair, so no
+>   facility gets one class's WUE and another's PUE. A portfolio is a mixture of facilities, so the
+>   feasible set is the convex hull of the per-class intervals. A disclosed India PUE constrains the
+>   mixture weights; each bound is a small linear programme with an exact two-class solution
+>   (`lp_pair`).
+> - **Sixth attribute.** Operator-specific grid water intensity (state-level or PPA-specific EWIF)
+>   joins the five attributes ranked before.
+> - **Shapley values.** Each attribute's value is its marginal reduction in U_j averaged over all
+>   6! = 720 disclosure orders, so the shares add up exactly to the joint reduction. One-at-a-time
+>   values would sum to 143 % of it.
+> - **Sensitivity tests.** A 3 × 3 grid of the two narrowing fractions (f_e ∈ {0.2, 0.4, 0.6} for a
+>   renewable share, f_p ∈ {0.25, 0.5, 0.75} for a named class plus resolvable sites); ±50 %
+>   class interval widths; 2,000 random draws scaling every Table I endpoint by U(0.8, 1.2)
+>   (seed 537); and the hydro-included EWIF band.
+> - **Formal zero-water claim.** c_ε: WUE_site ≤ ε, ε ∈ [0.15, 0.40) L/kWh, tested on the site and
+>   the source boundary.
+> - **Break-even with intervals.** `scripts/breakeven_v2.py` gives EWIF* as an interval per zone,
+>   a ±25 % ΔPUE check, capacity-weighted India bounds, and verdicts under both hydro conventions.
+>
+> Headline numbers now:
+> - **Mean uncertainty ratio** U_j = **0.785** (was 0.906). Sify is best constrained (0.431);
+>   Adani, Google and NTT DATA share one interval, 2.27–8.18 L/kWh.
+> - **Shapley shares:** grid water intensity 34.6 %, WUE with a stated boundary 24.8 %,
+>   per-facility architecture 16.4 %, India PUE 13.2 %, renewable share 9.6 %, location 1.5 %.
+> - **89 / 11 % split.** The four attributes no Indian rule requires carry 89 % of the achievable
+>   reduction; the two BRSR touches (renewable share, location) carry 11 %.
+> - **Robustness.** The top two hold in every deterministic test and in 99.0 % of random draws; the
+>   unrequired share stays within 87.9–90.3 % (5th–95th percentile).
+> - **EU comparison.** The Delegated Regulation 2024/1364 fields (WUE, PUE, location, renewable
+>   share) remove 75 % of the achievable uncertainty jointly.
+> - **Break-even.** Warm-humid EWIF* is 3.00–4.89 L/kWh (≈73 % of capacity); capacity-weighted
+>   India 3.23–5.67. Hydro excluded, dry cooling wins under S1–S3 and is undecidable under S4;
+>   hydro included, warm-humid is undecidable under S1–S3 and reverses under S4.
+>
+> Full printouts: `data/info_value_v2_output.txt` and `data/breakeven_v2_output.txt`.
+
+> **October 2026: source verification.** (Its numbers below are for the submitted model.) Every coded cell was re-checked against its source
 > page in a second, complete pass, and the corrected audit table now feeds all results. The full
 > list of corrections and the evidence for each is in [`verification_2026-10.md`](verification_2026-10.md).
 >
@@ -33,6 +74,9 @@ python3 scripts/breakeven.py                  # source WUE by class and zone, br
 python3 scripts/build_corrected_audit.py      # archive table + verified corrections -> master_audit.csv, tiers
 OUT=data/info_value_results.json python3 scripts/info_value.py   # intervals, U_j, information value
 ORIGINAL=1 python3 scripts/info_value.py      # reproduces the September 2026 (pre-verification) numbers
+OUT=data/info_value_v2_results.json python3 scripts/info_value_v2.py > data/info_value_v2_output.txt
+                                              # revised model: per-class intervals, Shapley, all sensitivity tests (~30 s)
+python3 scripts/breakeven_v2.py               # interval break-even, capacity-weighted, both hydro conventions
 python3 scripts/build_verified_details.py     # coded-source/ -> data/coded_details_verified.csv
 cd figures && for f in fig*_*.py; do python3 $f; done              # every figure -> figures/out/
 ```
@@ -49,12 +93,17 @@ The scripts in `scripts/` need only Python 3.8+ and its standard library. The fi
 | `archive/master_audit_2026-09.csv` | The audit table as it stood before verification. |
 | `coded-source/` | First-pass coding output, one summary and one details file per document, so each correction can be checked against what it corrected. Ten rows in the `*_details.txt` files contain unquoted commas inside fields (for example Indian digit grouping). They are kept as the first-pass record; use `data/coded_details_verified.csv` for analysis. |
 | `data/coded_details_verified.csv` | Every first-pass detail row in one clean CSV: the 10 malformed rows rebuilt, wrong codes corrected, missed disclosures added. A `verification` column (`verified` / `corrected` / `added`) and a note give what changed and the source page. 168 rows: 119 verified, 29 corrected, 20 added. Built by `scripts/build_verified_details.py`. |
-| `data/info_value_results.json` | Output of `info_value.py`, read by the Fig. 4 script so the figure cannot drift from the tables. |
+| `data/info_value_results.json` | Output of `info_value.py` (submitted model). |
+| `data/info_value_v2_results.json` | Output of `info_value_v2.py` (revised model), read by `figures/fig5_infovalue.py` so the figure cannot drift from the text. |
+| `data/info_value_v2_output.txt` | Full printout of `info_value_v2.py`: intervals, Shapley and one-at-a-time values, EU set, every sensitivity test, claim test. |
+| `data/breakeven_v2_output.txt` | Full printout of `breakeven_v2.py`. |
 | `scripts/ewif_india.py` | Grid electricity water intensity factor from the CEA generation record × NREL consumption factors, across four coal-fleet scenarios. |
 | `scripts/breakeven.py` | Source WUE per heat-rejection class per climate zone, and the break-even grid intensity at which dry cooling stops saving water. |
 | `scripts/build_corrected_audit.py` | Applies the verified corrections and recomputes document- and group-level tiers with the deterministic rule. |
 | `scripts/build_verified_details.py` | Rebuilds `data/coded_details_verified.csv` from `coded-source/`. |
-| `scripts/info_value.py` | Feasible-set interval estimator, uncertainty ratio U_j, and the marginal information value of each disclosure attribute. |
+| `scripts/info_value.py` | Submitted model: hull-based interval estimator, U_j, and one-at-a-time information value of five attributes. Unchanged. |
+| `scripts/info_value_v2.py` | Revised model: per-class mixture intervals with the PUE-constrained LP, Shapley shares over six attributes, the f_e × f_p grid, ±50 % widths, 2,000-draw perturbation, hydro band, EU set and the c_ε claim test. Standard library only. |
+| `scripts/breakeven_v2.py` | Interval break-even EWIF* per zone, ±25 % ΔPUE check, capacity-weighted India bounds, verdicts with hydro excluded and included. |
 | `figures/` | Plotting scripts for every figure; output goes to `figures/out/`. |
 
 ## Which script makes which table or figure (full-length paper numbering)
@@ -74,7 +123,21 @@ The scripts in `scripts/` need only Python 3.8+ and its standard library. The fi
 | Fig. 5 — site and source water by class | `figures/fig3_stacked.py` |
 | Fig. 6 — break-even | `figures/fig4_breakeven.py` |
 
-In the 5-page version, Fig. 1 is `fig1_pathway.py` and Fig. 2 is `fig5_infovalue.py`.
+### Short (IIGW) version
+
+| Paper object | Script |
+|---|---|
+| Table I — class parameters and intervals | `info_value_v2.py`, `breakeven_v2.py` |
+| Table II — EWIF by scenario | `ewif_india.py` |
+| Table III — operator-group tiers | `build_corrected_audit.py` |
+| Table IV — break-even by zone, capacity-weighted | `breakeven_v2.py` |
+| §V intervals, U_j, claim test; §VI Shapley shares, robustness, EU comparison | `info_value_v2.py` |
+| Fig. 1 — water pathway | `figures/fig1_pathway.py` |
+| Fig. 2 — audit at a glance | `figures/fig6_audit.py` |
+| Fig. 3 — intervals and Shapley shares | `figures/fig5_infovalue.py` (reads `info_value_v2_results.json`) |
+
+`figures/fig5_infovalue.py` now draws the revised figure; the submitted version is in the git
+history.
 
 ## Provenance
 
@@ -109,6 +172,13 @@ Each is cited individually in the paper and can be retrieved from the operator's
 - **Coal–gas split.** CEA reports thermal generation as a single block, so the split is assumed at about 2% gas.
 - **Hydropower.** Reservoir evaporation is excluded from the headline EWIF and reported separately; including it moves the band from 1.99–3.77 to 3.42–5.20 L/kWh.
 - **Renewable share.** The estimator narrows the EWIF band around its national midpoint rather than shifting it toward an operator's actual supply mix.
+- **Narrowing fractions.** f_e = 0.4 and f_p = 0.5 are modelling choices; `info_value_v2.py` reports the ranking over a 3 × 3 grid of alternatives.
+
+## Licence
+
+Code (`scripts/`, `figures/*.py`) is MIT-licensed; see [`LICENSE`](LICENSE). Data (`master_audit.csv`,
+`archive/`, `coded-source/`, `data/`, and the verification and corrections logs) is licensed
+CC BY 4.0; see [`LICENSE-data`](LICENSE-data).
 
 ## Citation
 

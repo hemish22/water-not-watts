@@ -149,15 +149,15 @@ classes = [("A1\nopen tower", 1.80, 1.45), ("A3\ndry chiller", 0.00, 1.90),
 bx0 = PC["x"] + 0.72
 for i, (lab, ws, pue) in enumerate(classes):
     x = bx0 + i*1.10
-    src = pue*2.30
+    src = float(Decimal(repr(pue)) * Decimal('2.30'))
     ax.add_patch(Rectangle((x, base_y), bw, src*scale, fc=C["purple"], ec="black", lw=1.2, zorder=6))
     ax.add_patch(Rectangle((x, base_y+src*scale), bw, ws*scale, fc=C["cyan"], ec="black", lw=1.2, zorder=6))
-    ax.text(x+bw/2, base_y+(src*scale)/2, f"{src:.2f}", ha="center", va="center",
+    ax.text(x+bw/2, base_y+(src*scale)/2, r2(src), ha="center", va="center",
             fontsize=8.0, fontweight="bold", zorder=8)
     if ws > 0.2:
-        ax.text(x+bw/2, base_y+src*scale+(ws*scale)/2, f"{ws:.2f}", ha="center", va="center",
+        ax.text(x+bw/2, base_y+src*scale+(ws*scale)/2, r2(ws), ha="center", va="center",
                 fontsize=8.0, fontweight="bold", zorder=8)
-    ax.text(x+bw/2, base_y+(src+ws)*scale+0.11, f"{src+ws:.2f}", ha="center",
+    ax.text(x+bw/2, base_y+(src+ws)*scale+0.11, r2(src+ws), ha="center",
             fontsize=9.2, fontweight="bold", color=C["dblue"], zorder=8)
     ax.text(x+bw/2, base_y-0.12, lab, ha="center", va="top", fontsize=7.8, zorder=8)
 ax.plot([bx0-0.18, bx0+2.98], [base_y, base_y], color="black", lw=1.3, zorder=7)

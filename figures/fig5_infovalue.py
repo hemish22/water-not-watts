@@ -1,23 +1,27 @@
 """Fig. 5 - Feasible source-WUE interval per operator group, and information value per attribute.
 
-Numbers are read from ../data/info_value_results.json, written by ../scripts/info_value.py
-(run with OUT=../data/info_value_results.json), so the figure cannot drift from the tables.
+Numbers are read from ../data/info_value_v2_results.json, written by ../scripts/info_value_v2.py
+(run with OUT=../data/info_value_v2_results.json), so the figure cannot drift from the tables.
+Revision: per-class mixture intervals, Shapley shares over six attributes.
 """
 import json
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from style import *
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-R = json.load(open(os.path.join(HERE, "..", "data", "info_value_results.json")))
+R = json.load(open(os.path.join(HERE, "..", "data", "info_value_v2_results.json")))
 
 SHORT = {"arch": "Heat-rejection architecture,\nper facility  (A1–A6)",
          "wue_bnd": "WUE-site with stated\nboundary + denominator",
          "pue": "PUE, India portfolio\nor per facility",
          "ppa": "Renewable share of\nelectricity supply",
-         "zone": "Facility location /\nclimate zone"}
+         "zone": "Facility location /\nclimate zone",
+         "ewif_op": "Operator-specific grid\nwater intensity"}
 ATTR = sorted(R["iv"].items(), key=lambda kv: -kv[1]["share"])
 OPS = sorted(R["ops"].items(), key=lambda kv: (kv[1]["u"], kv[0]))
-n_full = sum(1 for _, v in OPS if v["lo"] == 2.27 and v["hi"] == 10.22)
+from collections import Counter
+shared = Counter((v["lo"], v["hi"]) for _, v in OPS).most_common(1)[0]
+n_full, (shared_lo, shared_hi) = shared[1], shared[0]
 unmandated = sum(v["share"] for _, v in ATTR if not v["mandated"])
 
 fig, (axL, axR) = plt.subplots(1, 2, figsize=(14.6, 6.6),
@@ -40,7 +44,7 @@ for i, (name, v) in enumerate(OPS):
              fontsize=7.8, color="#444", zorder=8)
 axL.set_yticks(range(len(OPS)))
 axL.set_yticklabels([n for n, _ in OPS][::-1], fontsize=9.8)
-axL.set_xlim(0, 13.6); axL.set_ylim(-1.30, len(OPS) + 0.05)
+axL.set_xlim(0, 11.6); axL.set_ylim(-1.30, len(OPS) + 0.05)
 axL.set_xlabel("feasible WUE$_{source}$  (L / kWh)", fontsize=10.8, fontweight="bold")
 axL.grid(axis="x", color="#C9D6C9", lw=0.7); axL.set_axisbelow(True)
 for s in ("top", "right"):
@@ -51,7 +55,7 @@ axL.set_title("(a)  What each disclosure actually pins down",
 words = {2: "two", 3: "three", 4: "four", 5: "five"}
 axL.annotate(f"{words.get(n_full, n_full)} operators share one interval:\n"
              "nothing they publish constrains\nthe identity at all",
-             xy=(10.22, 1.0), xytext=(11.15, -0.95), fontsize=7.8, fontweight="bold",
+             xy=(shared_hi, 1.0), xytext=(9.4, -0.95), fontsize=7.8, fontweight="bold",
              color="#8C2A1A", va="center", zorder=10,
              bbox=dict(boxstyle="round,pad=0.32", fc="#FBE3DE", ec="#8C2A1A", lw=1.2),
              arrowprops=dict(arrowstyle="-|>", lw=1.5, color="#8C2A1A"))
@@ -73,8 +77,8 @@ for i, (a, v) in enumerate(ATTR):
                  fontsize=8.2, color="white" if mand else "#3A2A50", fontweight="bold", zorder=9)
 axR.set_yticks(ys)
 axR.set_yticklabels([SHORT[a] for a, _ in ATTR], fontsize=9.3, linespacing=1.25)
-axR.set_xlim(0, 58); axR.set_ylim(-0.85, len(ATTR) - 0.35)
-axR.set_xlabel("mean reduction in source-water uncertainty  (% of achievable)",
+axR.set_xlim(0, 60); axR.set_ylim(-0.85, len(ATTR) - 0.35)
+axR.set_xlabel("Shapley share of the achievable reduction in uncertainty  (%)",
                fontsize=10.6, fontweight="bold")
 axR.grid(axis="x", color="#C9D6C9", lw=0.7); axR.set_axisbelow(True)
 for s in ("top", "right"):
@@ -84,7 +88,7 @@ axR.set_title("(b)  Which missing field costs the most",
 
 idx = [i for i, (_, v) in enumerate(ATTR) if not v["mandated"]]
 top, bot = ys[idx[0]] + 0.34, ys[idx[-1]] - 0.34
-xb = 44.5
+xb = 43.5
 axR.plot([xb, xb], [top, bot], color="#8C2A1A", lw=2.2, zorder=6)
 for yy in (top, bot):
     axR.plot([xb - 0.7, xb], [yy, yy], color="#8C2A1A", lw=2.2, zorder=6)
